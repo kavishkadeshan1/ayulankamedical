@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
 
 @theme inline {
   --font-sans: var(--font-manrope);
@@ -223,6 +224,145 @@
   .link-arrow:hover svg {
     transform: translateX(3px);
   }
+}
+
+.branch-maplibre.maplibregl-map {
+  position: absolute;
+}
+
+.branch-maplibre .maplibregl-canvas {
+  outline: none;
+}
+
+.branch-maplibre .maplibregl-ctrl-top-right {
+  top: 5rem;
+  right: 0.75rem;
+}
+
+.branch-maplibre .maplibregl-ctrl-group {
+  overflow: hidden;
+  border: 1px solid rgb(20 55 47 / 0.12);
+  border-radius: 0.85rem;
+  background: rgb(252 250 246 / 0.96);
+  box-shadow: 0 4px 14px rgb(11 34 29 / 0.12);
+}
+
+.branch-maplibre .maplibregl-ctrl-group button {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.branch-maplibre .maplibregl-ctrl-bottom-right {
+  right: 0.5rem;
+  bottom: 0.5rem;
+}
+
+.branch-maplibre .maplibregl-ctrl-attrib {
+  border-radius: 0.5rem;
+  background: rgb(252 250 246 / 0.9);
+  color: var(--color-forest);
+  font-size: 0.62rem;
+}
+
+.branch-maplibre .maplibregl-ctrl-attrib a {
+  color: var(--color-forest);
+}
+
+.branch-map-marker {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.branch-map-marker__pin {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 3px solid var(--color-ivory);
+  border-radius: 9999px;
+  background: var(--color-gold);
+  box-shadow: 0 2px 8px rgb(11 34 29 / 0.3);
+  transition:
+    width 180ms ease,
+    height 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.branch-map-marker.is-active .branch-map-marker__pin {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-color: var(--color-ivory);
+  background: var(--color-forest);
+  box-shadow:
+    0 0 0 4px rgb(184 137 74 / 0.42),
+    0 3px 10px rgb(11 34 29 / 0.32);
+}
+
+.branch-map-marker__label {
+  position: absolute;
+  left: calc(100% - 0.1rem);
+  top: 50%;
+  transform: translate(0, -50%);
+  border: 1px solid rgb(252 250 246 / 0.8);
+  border-radius: 9999px;
+  background: var(--color-forest);
+  padding: 0.35rem 0.7rem;
+  color: var(--color-ivory);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgb(11 34 29 / 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.branch-map-marker.is-active .branch-map-marker__label,
+.branch-map-marker:hover .branch-map-marker__label,
+.branch-map-marker:focus-visible .branch-map-marker__label {
+  opacity: 1;
+}
+
+.branch-map-marker:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 1px;
+}
+
+.branch-map-status,
+.branch-map-error {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(20 55 47 / 0.1);
+  border-radius: 1rem;
+  background: rgb(252 250 246 / 0.96);
+  padding: 0.85rem 1rem;
+  color: var(--color-forest);
+  box-shadow: 0 6px 20px rgb(11 34 29 / 0.12);
+}
+
+.branch-map-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.branch-map-error {
+  width: min(18rem, calc(100% - 2rem));
+  text-align: center;
 }
 
 @keyframes rise {

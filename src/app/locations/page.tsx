@@ -4,6 +4,7 @@ import { PageHero } from "@/components/page-hero";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
 import { LocationCard } from "@/components/location-card";
+import { InteractiveLocationMap } from "@/components/interactive-location-map";
 import { ContactForm } from "@/components/contact-form";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
@@ -98,6 +99,19 @@ export default function LocationsPage() {
         </Container>
       </section>
 
+      <section className="border-y border-forest/10 bg-ivory py-16 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Find your centre"
+            title="Care, wherever you are."
+            intro="Explore our three Ayurvedic centres across Sri Lanka. Choose a pin to see branch details, explore the centre, or open directions."
+          />
+          <div className="mt-10">
+            <InteractiveLocationMap />
+          </div>
+        </Container>
+      </section>
+
       <section className="border-y border-forest/10 bg-ivory py-16 sm:py-20">
         <Container>
           <SectionHeading
@@ -136,20 +150,10 @@ export default function LocationsPage() {
               <SectionHeading
                 eyebrow="Directions & contact"
                 title="Visit or enquire directly."
-                intro="Select your preferred branch in the form or find direct addresses, opening hours, and telephone lines below."
+                intro="Select your preferred branch in the form or use the details below to contact a centre directly."
               />
 
-              <div className="mt-8 overflow-hidden rounded-2xl border border-forest/15 bg-ivory shadow-card">
-                <iframe
-                  title="Map of Ayu Lanka branches in Sri Lanka"
-                  src="https://maps.google.com/maps?q=Ayu%20Lanka%20Wattala%2C%20Ayu%20Lanka%20Sigiriya&t=m&z=8&output=embed"
-                  className="h-72 w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-              </div>
-
-              <div className="mt-6 space-y-4">
+              <div className="mt-8 space-y-4">
                 {locations.map((location) => (
                   <div
                     key={location.slug}

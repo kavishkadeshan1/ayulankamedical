@@ -13,6 +13,7 @@ export type Location = {
   summary: string;
   description: string[];
   address: string[];
+  mapCoordinates: [longitude: number, latitude: number];
   phone: string;
   phoneHref: string;
   secondaryPhone?: string;
@@ -47,6 +48,7 @@ export const locations: Location[] = [
       "Whether you are combining cultural travel with a Sarvanga Santhi one-day retreat, seeking relief from chronic pain or travel fatigue, or undertaking a 7, 14, or 21-day programme, our calm treatment rooms and trained therapists provide attentive, unhurried care.",
     ],
     address: ["No 194, Airport Road", "Kimbissa, Sigiriya", "Sri Lanka"],
+    mapCoordinates: [80.7603, 7.9518],
     phone: "066 400 4003",
     phoneHref: "tel:+94664004003",
     secondaryPhone: "076 925 9251",
@@ -154,6 +156,7 @@ export const locations: Location[] = [
       "Enderamulla, Wattala 11300",
       "Sri Lanka",
     ],
+    mapCoordinates: [79.8927, 6.9899],
     phone: "+94 112 985 885",
     phoneHref: "tel:+94112985885",
     secondaryPhone: "+94 115 995 885",
@@ -258,6 +261,7 @@ export const locations: Location[] = [
       "Rukmale, Pannipitiya",
       "Sri Lanka",
     ],
+    mapCoordinates: [79.956, 6.8455],
     phone: "+94 112 084 095",
     phoneHref: "tel:+94112084095",
     email: "info@ayulankamedical.com",
