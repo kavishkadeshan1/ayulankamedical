@@ -1,0 +1,211 @@
+import Image from "next/image";
+import { Clock, MapPin, Phone } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
+import { Container } from "@/components/container";
+import { SectionHeading } from "@/components/section-heading";
+import { LocationCard } from "@/components/location-card";
+import { ContactForm } from "@/components/contact-form";
+import { CtaBand } from "@/components/cta-band";
+import { JsonLd } from "@/components/json-ld";
+import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
+import { locations } from "@/content/locations";
+import { ButtonLink } from "@/components/button";
+
+export const metadata = buildMetadata({
+  title: "Our Locations in Sri Lanka",
+  description:
+    "Visit Ayu Lanka in Wattala, Sigiriya, or Kottawa. Flagship Ayurveda hospital near Colombo, wellness centre in the Cultural Triangle, and clinic in Pannipitiya.",
+  path: "/locations",
+  image: "/images/hospital-exterior.jpg",
+});
+
+const branchShowcase = [
+  {
+    src: "/images/branches/wattala/wattala-hero.webp",
+    alt: "Reception lounge at Ayu Lanka Wattala hospital",
+    branch: "Wattala Hospital",
+  },
+  {
+    src: "/images/branches/sigiriya/sigiriya-4.jpg",
+    alt: "Shirodhara therapy at Ayu Lanka Sigiriya",
+    branch: "Sigiriya Wellness Centre",
+  },
+  {
+    src: "/images/branches/kottawa/kottawa-1.webp",
+    alt: "Reception lobby at Ayu Lanka Kottawa clinic",
+    branch: "Kottawa Clinic",
+  },
+  {
+    src: "/images/branches/sigiriya/sigiriya-3.jpg",
+    alt: "Padalankara foot therapy at Ayu Lanka Sigiriya",
+    branch: "Sigiriya Gardens",
+  },
+  {
+    src: "/images/branches/wattala/wattala-5.webp",
+    alt: "Doctor consultation at Ayu Lanka Wattala",
+    branch: "Wattala Consultations",
+  },
+  {
+    src: "/images/branches/kottawa/kottawa-3.webp",
+    alt: "Herbal steam therapy room at Ayu Lanka Kottawa",
+    branch: "Kottawa Treatment Suite",
+  },
+];
+
+export default function LocationsPage() {
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbSchema([{ name: "Locations", href: "/locations" }])}
+      />
+      <PageHero
+        eyebrow="Our locations"
+        title={
+          <>
+            Wattala, Sigiriya
+            <br />
+            <span className="italic text-gold">&amp; Kottawa.</span>
+          </>
+        }
+        intro="A flagship Ayurvedic hospital near Colombo, a wellness centre in the Cultural Triangle, and a doctor-led clinic in Pannipitiya."
+        image="/images/hospital-exterior.jpg"
+        imageAlt="Ayu Lanka Ayurveda Hospital building in Wattala"
+        breadcrumbs={[{ name: "Locations" }]}
+        actions={
+          <>
+            <ButtonLink href="#locations-enquiry" size="lg" showArrow>
+              Book a branch visit
+            </ButtonLink>
+            <ButtonLink href="#branch-directory" variant="outline-light" size="lg">
+              Explore branches
+            </ButtonLink>
+          </>
+        }
+      />
+
+      <section id="branch-directory" className="bg-sand py-16 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="Three centres"
+            title="Find your nearest branch."
+            intro="Each Ayu Lanka centre offers physician-led Ayurvedic consultations and authentic therapies prepared with traditional herbal formulations."
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {locations.map((location) => (
+              <LocationCard key={location.slug} location={location} />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-y border-forest/10 bg-ivory py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Inside our branches"
+            title="Spaces built for calm healing."
+            intro="Clinical consultation rooms, private treatment suites, and serene reception spaces across all three locations."
+          />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {branchShowcase.map((item) => (
+              <figure
+                key={item.src}
+                className="group overflow-hidden rounded-2xl border border-forest/10 bg-sand shadow-card"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="px-4 py-3 text-[0.82rem] font-semibold text-forest">
+                  {item.branch}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section id="locations-enquiry" className="bg-sand py-16 sm:py-24">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+            <div>
+              <SectionHeading
+                eyebrow="Directions & contact"
+                title="Visit or enquire directly."
+                intro="Select your preferred branch in the form or find direct addresses, opening hours, and telephone lines below."
+              />
+
+              <div className="mt-8 overflow-hidden rounded-2xl border border-forest/15 bg-ivory shadow-card">
+                <iframe
+                  title="Map of Ayu Lanka branches in Sri Lanka"
+                  src="https://maps.google.com/maps?q=Ayu%20Lanka%20Wattala%2C%20Ayu%20Lanka%20Sigiriya&t=m&z=8&output=embed"
+                  className="h-72 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              <div className="mt-6 space-y-4">
+                {locations.map((location) => (
+                  <div
+                    key={location.slug}
+                    className="rounded-2xl border border-forest/10 bg-ivory p-5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display text-xl text-forest">{location.name}</h3>
+                      <span className="text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-gold-deep">
+                        {location.type}
+                      </span>
+                    </div>
+                    <div className="mt-3 grid gap-2 text-[0.84rem] text-muted sm:grid-cols-2">
+                      <p className="flex items-start gap-2">
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
+                        <span>{location.address.slice(0, 2).join(", ")}</span>
+                      </p>
+                      <p className="flex items-center gap-2">
+                        <Clock className="h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
+                        <span>{location.hours}</span>
+                      </p>
+                      <p className="flex items-center gap-2 sm:col-span-2">
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
+                        <a href={location.phoneHref} className="font-semibold text-forest hover:text-gold-deep">
+                          {location.phone}
+                        </a>
+                        {location.secondaryPhone && location.secondaryPhoneHref && (
+                          <>
+                            <span className="text-forest/30">/</span>
+                            <a href={location.secondaryPhoneHref} className="font-semibold text-forest hover:text-gold-deep">
+                              {location.secondaryPhone}
+                            </a>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-forest/15 bg-ivory p-6 shadow-soft sm:p-10 lg:self-start">
+              <p className="eyebrow text-gold-deep">Branch enquiry form</p>
+              <h2 className="mt-3 text-3xl text-forest">Ask about an appointment</h2>
+              <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
+                Choose the Wattala, Sigiriya, or Kottawa branch and our clinical coordinators will reply within one business day.
+              </p>
+              <ContactForm showBranchSelector className="mt-7" />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <CtaBand
+        image="/images/branches/wattala/wattala-hero.webp"
+        imageAlt="Reception at Ayu Lanka Ayurveda Hospital"
+      />
+    </>
+  );
+}
