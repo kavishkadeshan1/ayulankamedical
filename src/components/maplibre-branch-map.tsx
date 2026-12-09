@@ -48,12 +48,28 @@ export function MapLibreBranchMap({
 }: MapLibreBranchMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const onSelectRef = useRef(onSelect);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const selectedSlugRef = useRef(selectedSlug);
   const markersRef = useRef(new Map<string, BranchMarker>());
   const [status, setStatus] = useState<MapStatus>("loading");
 
   useEffect(() => {
     onSelectRef.current = onSelect;
   }, [onSelect]);
+
+  useEffect(() => {
+    selectedSlugRef.current = selectedSlug;
+    const map = mapRef.current;
+    const location = locations.find(({ slug }) => slug === selectedSlug);
+
+    if (map?.isStyleLoaded() && location) {
+      map.flyTo({
+        center: location.mapCoordinates,
+        zoom: 9.2,
+        duration: 700,
+      });
+    }
+  }, [selectedSlug]);
 
   useEffect(() => {
     let disposed = false;
@@ -78,6 +94,7 @@ export function MapLibreBranchMap({
           dragRotate: false,
           attributionControl: { compact: true },
         });
+        mapRef.current = map;
         map.addControl(
           new maplibre.NavigationControl({ showCompass: false }),
           "top-right"
@@ -85,6 +102,18 @@ export function MapLibreBranchMap({
 
         map.once("load", () => {
           mapLoaded = true;
+          if (selectedSlugRef.current !== selectedSlug) {
+            const selectedLocation = locations.find(
+              ({ slug }) => slug === selectedSlugRef.current
+            );
+            if (selectedLocation) {
+              map?.flyTo({
+                center: selectedLocation.mapCoordinates,
+                zoom: 9.2,
+                duration: 700,
+              });
+            }
+          }
           if (!disposed) setStatus("ready");
         });
         map.on("error", (event) => {
@@ -126,6 +155,7 @@ export function MapLibreBranchMap({
       disposed = true;
       markersRef.current.forEach(({ marker }) => marker.remove());
       markersRef.current.clear();
+      mapRef.current = null;
       map?.remove();
     };
   }, []);
