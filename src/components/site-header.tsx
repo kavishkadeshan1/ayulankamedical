@@ -94,7 +94,13 @@ export function SiteHeader() {
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
             {mainNav.map((item) => {
               const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+                pathname === item.href ||
+                pathname.startsWith(`${item.href}/`) ||
+                item.children?.some(
+                  (child) =>
+                    pathname === child.href ||
+                    pathname.startsWith(`${child.href}/`)
+                );
               return (
                 <div key={item.href} className="relative flex items-center" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setGroup(null); }} onKeyDown={e => { if (e.key === 'Escape' && group === item.href) { setGroup(null); e.currentTarget.querySelector('button')?.focus(); } }}>
                 <Link
@@ -164,8 +170,8 @@ export function SiteHeader() {
               </span>
               <span className="hidden xl:inline">Call for Appointment</span>
             </a>
-            <ButtonLink href="/contact" size="sm">
-              Enquire
+            <ButtonLink href="/appointments" size="sm">
+              Appointments
             </ButtonLink>
           </div>
 
@@ -235,8 +241,8 @@ export function SiteHeader() {
             </nav>
 
             <div className="mt-8 space-y-3">
-              <ButtonLink href="/contact" className="w-full" size="lg">
-                Enquire about a visit
+              <ButtonLink href="/appointments" className="w-full" size="lg">
+                Request an appointment
               </ButtonLink>
               <a
                 href={site.phoneHref}

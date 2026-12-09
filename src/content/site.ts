@@ -45,7 +45,14 @@ export const mainNav: (NavLink & { children?: NavLink[] })[] = [
   ] },
   { label: 'Image Gallery', href: '/about/gallery' },
   { label: 'Facilities', href: '/about/facilities' },
-  { label: 'Contact us', href: '/contact' },
+  { label: 'Contact us', href: '/contact', children: [
+    { label: 'Request an appointment', href: '/appointments' },
+    { label: 'Pricing & inclusions', href: '/pricing' },
+    { label: 'Your first visit', href: '/your-first-visit' },
+    { label: 'Travel guide', href: '/travel' },
+    { label: 'Ayurveda guides', href: '/guides' },
+    { label: 'Patient stories · demo', href: '/patient-stories' },
+  ] },
   { label: 'Our Locations', href: '/locations', children: [
     { label: 'Sigiriya Branch', href: '/locations/sigiriya' },
     { label: 'Wattala Branch', href: '/locations/wattala' },
@@ -72,6 +79,17 @@ export const footerNav = [
       { label: "Locations", href: "/locations" },
       { label: "Doctors", href: "/doctors" },
       { label: "Image Gallery", href: "/about/gallery" },
+      { label: "Ayurveda guides", href: "/guides" },
+      { label: "Patient stories · demo", href: "/patient-stories" },
+    ],
+  },
+  {
+    title: "Plan your visit",
+    links: [
+      { label: "Request an appointment", href: "/appointments" },
+      { label: "Pricing & inclusions", href: "/pricing" },
+      { label: "Your first visit", href: "/your-first-visit" },
+      { label: "Travel to Ayu Lanka", href: "/travel" },
     ],
   },
   {
