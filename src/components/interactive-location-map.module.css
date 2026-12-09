@@ -51,39 +51,6 @@
   line-height: 1.35;
 }
 
-.fullMap {
-  position: absolute;
-  top: 82px;
-  left: 21px;
-  z-index: 10;
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid rgb(20 55 47 / 0.12);
-  border-radius: 999px;
-  background: rgb(252 250 246 / 0.96);
-  padding: 0 13px;
-  color: var(--color-forest);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgb(11 34 29 / 0.12);
-  transition:
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.fullMap svg {
-  width: 14px;
-  height: 14px;
-}
-
-.fullMap:hover {
-  background: var(--color-forest);
-  color: var(--color-ivory);
-}
-
 .mapNote {
   position: absolute;
   bottom: 14px;
@@ -436,7 +403,6 @@
 .iconButton:focus-visible,
 .tab:focus-visible,
 .tabActive:focus-visible,
-.fullMap:focus-visible,
 .cta:focus-visible,
 .ghost:focus-visible {
   outline: 2px solid var(--color-gold);

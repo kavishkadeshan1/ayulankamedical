@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Pause,
@@ -80,15 +79,6 @@ export function InteractiveLocationMap() {
             <p className={styles.mapKicker}>Ayu Lanka · Sri Lanka</p>
             <p className={styles.mapSubhead}>Three centres, one care philosophy</p>
           </div>
-          <a
-            className={styles.fullMap}
-            href={selectedLocation.mapUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open in Google Maps
-            <ArrowUpRight aria-hidden="true" />
-          </a>
           <p className={styles.mapNote}>
             Area pins · Directions for the exact address
           </p>

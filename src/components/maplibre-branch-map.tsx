@@ -92,7 +92,7 @@ export function MapLibreBranchMap({
           maxZoom: 17,
           scrollZoom: false,
           dragRotate: false,
-          attributionControl: { compact: true },
+          attributionControl: { compact: false },
         });
         mapRef.current = map;
         map.addControl(
