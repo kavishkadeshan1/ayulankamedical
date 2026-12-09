@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileCta } from "@/components/mobile-cta";
+import { Snowfall } from "@/components/snowfall";
 import GradualBlur from "@/components/gradual-blur";
 import { JsonLd } from "@/components/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
@@ -88,6 +89,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <Snowfall />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
