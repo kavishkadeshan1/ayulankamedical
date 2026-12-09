@@ -66,7 +66,7 @@
 .mapColumn {
   position: relative;
   min-width: 0;
-  min-height: 620px;
+  min-height: 640px;
   overflow: hidden;
   border-right: 1px solid rgb(20 55 47 / 0.14);
   background: #e5eee9;
@@ -230,25 +230,127 @@
 }
 
 .mediaFrame {
-  position: relative;
-  width: 100%;
-  height: 225px;
-  flex: 0 0 auto;
-  overflow: hidden;
-  border-bottom: 1px solid rgb(20 55 47 / 0.12);
-  background: var(--color-sand);
+  padding: 20px 28px 4px;
+  background: var(--color-ivory);
 }
 
-.panelImage {
-  object-fit: cover;
-  object-position: center;
+.tiltedCardWrap {
+  width: 100%;
+  height: 235px;
+}
+
+.branchTiltedCard {
+  --tc-shadow-color: rgb(20 55 47 / 0.2);
+  --tc-rim-color: rgb(20 55 47 / 0.14);
+  --tc-rim-light: rgb(255 255 255 / 0.55);
+}
+
+.photoChip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgb(20 55 47 / 0.18);
+  border-radius: 999px;
+  background: var(--color-ivory);
+  padding: 5px 11px;
+  color: var(--color-forest);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgb(11 34 29 / 0.18);
+}
+
+.photoChip svg {
+  width: 12px;
+  height: 12px;
+  color: var(--color-gold-deep);
+}
+
+.flipBack {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-sand);
+  padding: 18px 22px;
+  color: var(--color-ink);
+}
+
+.flipBackHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.flipBackEyebrow {
+  color: var(--color-gold-deep);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.flipHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-forest);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.flipHint svg {
+  width: 12px;
+  height: 12px;
+  color: var(--color-gold-deep);
+}
+
+.flipTagline {
+  margin: 0 0 10px;
+  color: var(--color-forest);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+
+.flipList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flipList li {
+  position: relative;
+  padding-left: 13px;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.flipList li::before {
+  content: "";
+  position: absolute;
+  top: 0.48em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-gold);
 }
 
 .panelBody {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  padding: 24px 28px 28px;
+  padding: 20px 28px 28px;
   animation: panel-enter 280ms ease both;
 }
 
@@ -487,11 +589,28 @@
   }
 
   .mediaFrame {
-    height: 190px;
+    padding: 16px 18px 2px;
+  }
+
+  .tiltedCardWrap {
+    height: 220px;
+  }
+
+  .flipBack {
+    padding: 14px 16px;
+  }
+
+  .flipList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .flipList li:nth-child(n + 4) {
+    display: none;
   }
 
   .panelBody {
-    padding: 20px 18px 24px;
+    padding: 18px 18px 24px;
   }
 
   .facts {

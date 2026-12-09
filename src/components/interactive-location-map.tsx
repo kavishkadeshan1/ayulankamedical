@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -13,9 +12,11 @@ import {
   Pause,
   Phone,
   Play,
+  RotateCw,
 } from "lucide-react";
 import { locations } from "@/content/locations";
 import { MapLibreBranchMap } from "@/components/maplibre-branch-map";
+import { TiltedCard, TiltedCardLayer } from "@/components/tilted-card";
 import styles from "@/components/interactive-location-map.module.css";
 
 const AUTOPLAY_MS = 7000;
@@ -24,6 +25,7 @@ export function InteractiveLocationMap() {
   const [selectedSlug, setSelectedSlug] = useState("wattala");
   const [isPaused, setIsPaused] = useState(false);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [isPhotoFlipped, setIsPhotoFlipped] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const selectedLocation = locations.find(({ slug }) => slug === selectedSlug);
   const selectedIndex = locations.findIndex(({ slug }) => slug === selectedSlug);
@@ -31,6 +33,10 @@ export function InteractiveLocationMap() {
   if (!selectedLocation || selectedIndex < 0) {
     throw new Error(`Unknown Ayu Lanka location: ${selectedSlug}`);
   }
+
+  useEffect(() => {
+    setIsPhotoFlipped(false);
+  }, [selectedSlug]);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,7 +48,13 @@ export function InteractiveLocationMap() {
   }, []);
 
   useEffect(() => {
-    if (isPaused || isInteracting || prefersReducedMotion || locations.length < 2) {
+    if (
+      isPaused ||
+      isInteracting ||
+      isPhotoFlipped ||
+      prefersReducedMotion ||
+      locations.length < 2
+    ) {
       return;
     }
 
@@ -52,7 +64,7 @@ export function InteractiveLocationMap() {
     }, AUTOPLAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [isPaused, isInteracting, prefersReducedMotion, selectedIndex]);
+  }, [isPaused, isInteracting, isPhotoFlipped, prefersReducedMotion, selectedIndex]);
 
   const moveSelection = (delta: number) => {
     const next = (selectedIndex + delta + locations.length) % locations.length;
@@ -64,6 +76,26 @@ export function InteractiveLocationMap() {
     { label: "Opening hours", value: selectedLocation.hours },
     { label: "At this branch", value: selectedLocation.highlights[0] },
   ];
+
+  const cardBack = (
+    <div className={styles.flipBack}>
+      <div className={styles.flipBackHeader}>
+        <span className={styles.flipBackEyebrow}>
+          {selectedLocation.shortName} · Highlights
+        </span>
+        <span className={styles.flipHint}>
+          <RotateCw aria-hidden="true" />
+          Back to photo
+        </span>
+      </div>
+      <p className={styles.flipTagline}>{selectedLocation.tagline}</p>
+      <ul className={styles.flipList}>
+        {selectedLocation.highlights.slice(0, 4).map((highlight) => (
+          <li key={highlight}>{highlight}</li>
+        ))}
+      </ul>
+    </div>
+  );
 
   return (
     <section className={styles.root} aria-label="Explore Ayu Lanka branches">
@@ -165,14 +197,41 @@ export function InteractiveLocationMap() {
           </div>
 
           <div className={styles.mediaFrame}>
-            <Image
-              key={selectedLocation.image}
-              src={selectedLocation.image}
-              alt={selectedLocation.imageAlt}
-              fill
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className={styles.panelImage}
-            />
+            <div className={styles.tiltedCardWrap}>
+              <TiltedCard
+                imageSrc={selectedLocation.image}
+                altText={selectedLocation.imageAlt}
+                captionText={
+                  isPhotoFlipped
+                    ? "Click to show photo"
+                    : "Click for branch highlights"
+                }
+                showTooltip={true}
+                containerWidth="100%"
+                containerHeight="100%"
+                imageWidth="100%"
+                imageHeight="100%"
+                radius={8}
+                rotateAmplitude={6}
+                scaleOnHover={1.015}
+                glare={0.16}
+                glareColor="#fcfaf6"
+                shadow={0.28}
+                parallax={0.65}
+                intro={false}
+                flipped={isPhotoFlipped}
+                onFlip={setIsPhotoFlipped}
+                backContent={cardBack}
+                className={styles.branchTiltedCard}
+              >
+                <TiltedCardLayer depth={14}>
+                  <span className={styles.photoChip}>
+                    <RotateCw aria-hidden="true" />
+                    Highlights
+                  </span>
+                </TiltedCardLayer>
+              </TiltedCard>
+            </div>
           </div>
 
           <div className={styles.panelBody} key={selectedLocation.slug}>
@@ -241,14 +300,17 @@ export function InteractiveLocationMap() {
             </div>
           </div>
 
-          {!isPaused && !isInteracting && !prefersReducedMotion && (
-            <div className={styles.progress} aria-hidden="true">
-              <span
-                key={`${selectedLocation.slug}-${isPaused}`}
-                style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
-              />
-            </div>
-          )}
+          {!isPaused &&
+            !isInteracting &&
+            !isPhotoFlipped &&
+            !prefersReducedMotion && (
+              <div className={styles.progress} aria-hidden="true">
+                <span
+                  key={`${selectedLocation.slug}-${isPaused}`}
+                  style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+                />
+              </div>
+            )}
         </article>
       </div>
     </section>

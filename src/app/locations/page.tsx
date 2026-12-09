@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
 import { LocationCard } from "@/components/location-card";
 import { InteractiveLocationMap } from "@/components/interactive-location-map";
+import { ChromaGrid, type ChromaItem } from "@/components/chroma-grid";
 import { ContactForm } from "@/components/contact-form";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
@@ -20,36 +20,54 @@ export const metadata = buildMetadata({
   image: "/images/hospital-exterior.jpg",
 });
 
-const branchShowcase = [
+const branchShowcase: ChromaItem[] = [
   {
-    src: "/images/branches/wattala/wattala-hero.webp",
+    image: "/images/branches/wattala/wattala-hero.webp",
     alt: "Reception lounge at Ayu Lanka Wattala hospital",
-    branch: "Wattala Hospital",
+    title: "Wattala Hospital",
+    subtitle: "Reception lounge · Flagship centre",
+    accent: "#14372f",
+    href: "/locations/wattala",
   },
   {
-    src: "/images/branches/sigiriya/sigiriya-4.jpg",
+    image: "/images/branches/sigiriya/sigiriya-4.jpg",
     alt: "Shirodhara therapy at Ayu Lanka Sigiriya",
-    branch: "Sigiriya Wellness Centre",
+    title: "Sigiriya Wellness Centre",
+    subtitle: "Classical Shirodhara suite",
+    accent: "#7d5a2c",
+    href: "/locations/sigiriya",
   },
   {
-    src: "/images/branches/kottawa/kottawa-1.webp",
+    image: "/images/branches/kottawa/kottawa-1.webp",
     alt: "Reception lobby at Ayu Lanka Kottawa clinic",
-    branch: "Kottawa Clinic",
+    title: "Kottawa Clinic",
+    subtitle: "Reception lobby · Pannipitiya",
+    accent: "#a65d45",
+    href: "/locations/kottawa",
   },
   {
-    src: "/images/branches/sigiriya/sigiriya-3.jpg",
+    image: "/images/branches/sigiriya/sigiriya-3.jpg",
     alt: "Padalankara foot therapy at Ayu Lanka Sigiriya",
-    branch: "Sigiriya Gardens",
+    title: "Sigiriya Gardens",
+    subtitle: "Padalankara foot therapy",
+    accent: "#7d5a2c",
+    href: "/locations/sigiriya",
   },
   {
-    src: "/images/branches/wattala/wattala-5.webp",
+    image: "/images/branches/wattala/wattala-5.webp",
     alt: "Doctor consultation at Ayu Lanka Wattala",
-    branch: "Wattala Consultations",
+    title: "Wattala Consultations",
+    subtitle: "One-to-one physician room",
+    accent: "#14372f",
+    href: "/locations/wattala",
   },
   {
-    src: "/images/branches/kottawa/kottawa-3.webp",
+    image: "/images/branches/kottawa/kottawa-3.webp",
     alt: "Herbal steam therapy room at Ayu Lanka Kottawa",
-    branch: "Kottawa Treatment Suite",
+    title: "Kottawa Treatment Suite",
+    subtitle: "Private herbal steam care",
+    accent: "#a65d45",
+    href: "/locations/kottawa",
   },
 ];
 
@@ -119,26 +137,21 @@ export default function LocationsPage() {
             title="Spaces built for calm healing."
             intro="Clinical consultation rooms, private treatment suites, and serene reception spaces across all three locations."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {branchShowcase.map((item) => (
-              <figure
-                key={item.src}
-                className="group overflow-hidden rounded-2xl border border-forest/10 bg-sand shadow-card"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <figcaption className="px-4 py-3 text-[0.82rem] font-semibold text-forest">
-                  {item.branch}
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-10">
+            <ChromaGrid
+              items={branchShowcase}
+              columns={3}
+              minCardWidth={240}
+              gap={18}
+              radius={260}
+              grayscale={0.35}
+              dim={0.03}
+              glow={0.35}
+              borderGlow={0.85}
+              aspectRatio="16 / 10"
+              cardRadius={8}
+              theme="light"
+            />
           </div>
         </Container>
       </section>
