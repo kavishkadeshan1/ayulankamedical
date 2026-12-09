@@ -7,7 +7,11 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
+  Mail,
+  MapPin,
   Pause,
+  Phone,
   Play,
 } from "lucide-react";
 import { locations } from "@/content/locations";
@@ -57,12 +61,29 @@ export function InteractiveLocationMap() {
 
   const facts = [
     { label: "Care setting", value: selectedLocation.type },
-    { label: "Open daily", value: selectedLocation.hours },
+    { label: "Opening hours", value: selectedLocation.hours },
     { label: "At this branch", value: selectedLocation.highlights[0] },
   ];
 
   return (
     <section className={styles.root} aria-label="Explore Ayu Lanka branches">
+      <div className={styles.tabs} role="group" aria-label="Select a branch">
+        {locations.map((location, index) => (
+          <button
+            key={location.slug}
+            type="button"
+            aria-pressed={location.slug === selectedSlug}
+            className={
+              location.slug === selectedSlug ? styles.tabActive : styles.tab
+            }
+            onClick={() => setSelectedSlug(location.slug)}
+          >
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            {location.shortName}
+          </button>
+        ))}
+      </div>
+
       <div
         className={styles.card}
         onMouseEnter={() => setIsInteracting(true)}
@@ -77,30 +98,32 @@ export function InteractiveLocationMap() {
           />
           <div className={styles.mapMeta}>
             <p className={styles.mapKicker}>Ayu Lanka · Sri Lanka</p>
-            <p className={styles.mapSubhead}>Three centres, one care philosophy</p>
+            <p className={styles.mapSubhead}>Select a pin to switch branches</p>
           </div>
           <p className={styles.mapNote}>
-            Area pins · Directions for the exact address
+            Approximate area pins · Use Get directions for exact navigation
           </p>
         </div>
 
         <article className={styles.panel}>
-          <Image
-            src={selectedLocation.image}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className={styles.panelImage}
-            aria-hidden="true"
-          />
-          <div className={styles.panelShade} aria-hidden="true" />
-
           <div className={styles.panelTop}>
-            <span className={styles.badge}>{selectedLocation.type}</span>
+            <div className={styles.topLabelGroup}>
+              <span className={styles.badge}>{selectedLocation.type}</span>
+              <span className={styles.locationTag}>
+                {selectedLocation.shortName} · Sri Lanka
+              </span>
+            </div>
+
             <div className={styles.controls}>
-              <span className={styles.counter} aria-label={`Branch ${selectedIndex + 1} of ${locations.length}`}>
+              <span
+                className={styles.counter}
+                aria-label={`Branch ${selectedIndex + 1} of ${locations.length}`}
+              >
                 <b>{String(selectedIndex + 1).padStart(2, "0")}</b>
-                <span aria-hidden="true"> / {String(locations.length).padStart(2, "0")}</span>
+                <span aria-hidden="true">
+                  {" "}
+                  / {String(locations.length).padStart(2, "0")}
+                </span>
               </span>
               <button
                 type="button"
@@ -124,7 +147,11 @@ export function InteractiveLocationMap() {
                 aria-pressed={isPaused}
                 disabled={prefersReducedMotion}
               >
-                {isPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+                {isPaused ? (
+                  <Play aria-hidden="true" />
+                ) : (
+                  <Pause aria-hidden="true" />
+                )}
               </button>
               <button
                 type="button"
@@ -137,35 +164,53 @@ export function InteractiveLocationMap() {
             </div>
           </div>
 
+          <div className={styles.mediaFrame}>
+            <Image
+              key={selectedLocation.image}
+              src={selectedLocation.image}
+              alt={selectedLocation.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className={styles.panelImage}
+            />
+          </div>
+
           <div className={styles.panelBody} key={selectedLocation.slug}>
-            <p className={styles.eyebrow}>
-              {selectedLocation.shortName} · Sri Lanka
-            </p>
             <h3 className={styles.title}>{selectedLocation.name}</h3>
             <p className={styles.blurb}>{selectedLocation.summary}</p>
 
-            <div className={styles.facts}>
+            <dl className={styles.facts}>
               {facts.map((fact) => (
                 <div key={fact.label} className={styles.fact}>
-                  <span>{fact.label}</span>
-                  <strong>{fact.value}</strong>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
             <address className={styles.contact}>
-              <span>{selectedLocation.address.slice(0, 2).join(", ")}</span>
-              <span className={styles.phoneList}>
-                <a href={selectedLocation.phoneHref}>{selectedLocation.phone}</a>
-                {selectedLocation.secondaryPhone &&
-                  selectedLocation.secondaryPhoneHref && (
-                    <>
-                      <span aria-hidden="true"> / </span>
-                      <a href={selectedLocation.secondaryPhoneHref}>
-                        {selectedLocation.secondaryPhone}
-                      </a>
-                    </>
-                  )}
+              <span className={styles.contactLine}>
+                <MapPin className={styles.contactIcon} aria-hidden="true" />
+                <span>{selectedLocation.address.join(", ")}</span>
+              </span>
+              <span className={styles.contactLine}>
+                <Phone className={styles.contactIcon} aria-hidden="true" />
+                <span className={styles.phoneList}>
+                  <a href={selectedLocation.phoneHref}>
+                    {selectedLocation.phone}
+                  </a>
+                  {selectedLocation.secondaryPhone &&
+                    selectedLocation.secondaryPhoneHref && (
+                      <>
+                        <span className={styles.phoneDivider} aria-hidden="true">
+                          /
+                        </span>
+                        <a href={selectedLocation.secondaryPhoneHref}>
+                          {selectedLocation.secondaryPhone}
+                        </a>
+                      </>
+                    )}
+                </span>
               </span>
             </address>
 
@@ -175,22 +220,22 @@ export function InteractiveLocationMap() {
                 href={`/locations/${selectedLocation.slug}`}
               >
                 Explore this centre
-                <span aria-hidden="true">
-                  <ArrowRight />
-                </span>
+                <ArrowRight aria-hidden="true" />
               </Link>
               <a
-                className={styles.ghost}
+                className={styles.secondaryAction}
                 href={selectedLocation.mapUrl}
                 target="_blank"
                 rel="noreferrer"
               >
+                <ExternalLink aria-hidden="true" />
                 Get directions
               </a>
               <a
-                className={styles.ghost}
+                className={styles.secondaryAction}
                 href={`mailto:${selectedLocation.email}`}
               >
+                <Mail aria-hidden="true" />
                 Email us
               </a>
             </div>
@@ -205,23 +250,6 @@ export function InteractiveLocationMap() {
             </div>
           )}
         </article>
-      </div>
-
-      <div className={styles.tabs} role="group" aria-label="Select a branch">
-        {locations.map((location, index) => (
-          <button
-            key={location.slug}
-            type="button"
-            aria-pressed={location.slug === selectedSlug}
-            className={
-              location.slug === selectedSlug ? styles.tabActive : styles.tab
-            }
-            onClick={() => setSelectedSlug(location.slug)}
-          >
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            {location.shortName}
-          </button>
-        ))}
       </div>
     </section>
   );

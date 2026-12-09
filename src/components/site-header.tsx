@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const pathname = usePathname();
   const [group, setGroup] = useState<string | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -20,6 +21,7 @@ export function SiteHeader() {
   useEffect(() => {
     setOpen(false);
     setGroup(null);
+    setMobileGroup(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -186,7 +188,10 @@ export function SiteHeader() {
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() => setOpen(true)}
+              onClick={() => {
+                setMobileGroup(null);
+                setOpen(true);
+              }}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-haspopup="dialog"
@@ -227,17 +232,102 @@ export function SiteHeader() {
               </button>
             </div>
 
-            <nav aria-label="Mobile" className="mt-10 flex flex-col">
-              {mainNav.map((item) => (
-                <div key={item.href}><Link onClick={() => setOpen(false)}
-                  key={item.href}
-                  href={item.href}
-                  className="flex items-center justify-between border-b border-forest/10 py-4 font-display text-2xl text-forest"
-                >
-                  {item.label}
-                  <ArrowUpRight className="h-4 w-4 text-gold-deep" aria-hidden="true" />
-                </Link>{item.children?.map(child => <Link key={child.href} href={child.href} onClick={() => setOpen(false)} className="block border-l border-gold pl-4 py-2 text-sm text-forest">{child.label}</Link>)}</div>
-              ))}
+            <nav aria-label="Mobile" className="mt-6 flex flex-col">
+              {mainNav.map((item, index) => {
+                const isExpanded = mobileGroup === item.href;
+                const submenuId = `mobile-submenu-${index}`;
+                const active =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`) ||
+                  item.children?.some(
+                    (child) =>
+                      pathname === child.href ||
+                      pathname.startsWith(`${child.href}/`)
+                  );
+
+                return (
+                  <div key={item.href} className="border-b border-forest/10">
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        aria-current={pathname === item.href ? "page" : undefined}
+                        className={cn(
+                          "flex-1 py-3.5 font-display text-2xl transition-colors",
+                          active ? "text-forest" : "text-forest/85 hover:text-forest"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                      {item.children ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileGroup(isExpanded ? null : item.href)
+                          }
+                          aria-expanded={isExpanded}
+                          aria-controls={submenuId}
+                          aria-label={`${item.label} submenu`}
+                          className={cn(
+                            "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors",
+                            isExpanded
+                              ? "border-forest bg-forest text-ivory"
+                              : "border-forest/15 bg-sand/70 text-forest hover:border-forest/35"
+                          )}
+                        >
+                          <ChevronDown
+                            className={cn(
+                              "h-4 w-4 transition-transform duration-200",
+                              isExpanded && "rotate-180"
+                            )}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          aria-hidden="true"
+                          tabIndex={-1}
+                          className="flex h-11 w-11 shrink-0 items-center justify-center text-gold-deep"
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </Link>
+                      )}
+                    </div>
+
+                    {item.children && isExpanded && (
+                      <ul
+                        id={submenuId}
+                        className="mb-3 space-y-1 rounded-xl border border-forest/10 bg-sand/60 p-2"
+                      >
+                        {item.children.map((child) => {
+                          const childActive =
+                            pathname === child.href ||
+                            pathname.startsWith(`${child.href}/`);
+                          return (
+                            <li key={child.href}>
+                              <Link
+                                href={child.href}
+                                onClick={() => setOpen(false)}
+                                aria-current={childActive ? "page" : undefined}
+                                className={cn(
+                                  "flex min-h-10 items-center rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors",
+                                  childActive
+                                    ? "bg-ivory text-forest"
+                                    : "text-forest/80 hover:bg-ivory hover:text-forest"
+                                )}
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </nav>
 
             <div className="mt-8 space-y-3">
