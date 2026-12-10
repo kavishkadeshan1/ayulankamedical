@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/cta-band";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { PolaroidGallerySection } from "@/components/polaroid-gallery";
 import FadeContent from "@/components/fade-content";
+import { AnimatedStatValue } from "@/components/animated-stat-value";
 import {
   FacilityShowcase,
   type FacilityShowcaseItem,
@@ -268,7 +269,10 @@ export default function HomePage() {
                   {stat.label}
                 </dt>
                 <dd className="font-display text-2xl leading-none text-forest sm:mt-1.5">
-                  {stat.value}
+                  <AnimatedStatValue
+                    value={stat.value}
+                    countTo={stat.countTo}
+                  />
                 </dd>
               </div>
             ))}

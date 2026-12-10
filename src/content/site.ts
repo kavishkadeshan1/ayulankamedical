@@ -28,10 +28,10 @@ export const site = {
     instagram: "https://www.instagram.com/ayulankaayurveda",
   },
   stats: [
-    { value: "2010", label: "Caring since" },
-    { value: "5", label: "Ayurvedic doctors" },
-    { value: "3", label: "Locations" },
-    { value: "50+", label: "Team members" },
+    { value: "2010", label: "Caring since", countTo: undefined },
+    { value: "5", label: "Ayurvedic doctors", countTo: 5 },
+    { value: "3", label: "Locations", countTo: 3 },
+    { value: "50+", label: "Team members", countTo: 50 },
   ],
 } as const;
 
