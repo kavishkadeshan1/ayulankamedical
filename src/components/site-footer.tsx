@@ -9,7 +9,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-forest-deep text-ivory">
       <Container className="pb-20 pt-16 md:pb-10 md:pt-20">
-        <div className="grid gap-12 lg:grid-cols-[1.05fr_1.6fr]">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.8fr]">
           <div>
             <Link href="/" aria-label="Ayu Lanka home">
               <Logo tone="light" />
@@ -47,7 +47,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-8 sm:grid-cols-3">
             {footerNav.map((group) => (
               <div key={group.title}>
                 <h2 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold">
@@ -70,10 +70,17 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-5 border-t border-ivory/10 pt-8 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 border-t border-ivory/10 pt-7 md:grid-cols-3">
           {locations.map((location) => (
             <div key={location.slug} className="text-[0.86rem] leading-relaxed">
-              <h2 className="font-display text-lg text-ivory">{location.name}</h2>
+              <h2 className="font-display text-lg text-ivory">
+                <Link
+                  href={`/locations/${location.slug}`}
+                  className="transition-colors hover:text-gold"
+                >
+                  {location.name}
+                </Link>
+              </h2>
               <p className="mt-2 flex gap-2 text-ivory/55">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
                 <span>

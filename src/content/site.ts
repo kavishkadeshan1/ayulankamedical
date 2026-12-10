@@ -79,27 +79,16 @@ export const footerNav = [
       { label: "Programmes", href: "/programmes" },
       { label: "Locations", href: "/locations" },
       { label: "Doctors", href: "/doctors" },
-      { label: "Image Gallery", href: "/about/gallery" },
-      { label: "Ayurveda guides", href: "/guides" },
-      { label: "Patient stories · demo", href: "/patient-stories" },
     ],
   },
   {
     title: "Plan your visit",
     links: [
+      { label: "Contact", href: "/contact" },
       { label: "Request an appointment", href: "/appointments" },
       { label: "Pricing & inclusions", href: "/pricing" },
       { label: "Your first visit", href: "/your-first-visit" },
       { label: "Travel to Ayu Lanka", href: "/travel" },
-    ],
-  },
-  {
-    title: "Branches",
-    links: [
-      { label: "Contact", href: "/contact" },
-      { label: "Wattala hospital", href: "/locations/wattala" },
-      { label: "Sigiriya centre", href: "/locations/sigiriya" },
-      { label: "Kottawa clinic", href: "/locations/kottawa" },
     ],
   },
 ] as const;
