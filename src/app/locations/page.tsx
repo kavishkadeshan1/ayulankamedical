@@ -149,7 +149,7 @@ export default function LocationsPage() {
                 {locations.map((location) => (
                   <div
                     key={location.slug}
-                    className="rounded-2xl border border-forest/10 bg-ivory p-5"
+                    className="rounded-2xl border border-forest/10 bg-ivory p-5 transition-colors hover:border-forest/30"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="font-display text-xl text-forest">{location.name}</h3>
@@ -162,11 +162,11 @@ export default function LocationsPage() {
                         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                         <span>{location.address.slice(0, 2).join(", ")}</span>
                       </p>
-                      <p className="flex items-center gap-2">
+                      <p className="flex items-center gap-2 tabular-nums">
                         <Clock className="h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                         <span>{location.hours}</span>
                       </p>
-                      <p className="flex items-center gap-2 sm:col-span-2">
+                      <p className="flex items-center gap-2 tabular-nums sm:col-span-2">
                         <Phone className="h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                         <a href={location.phoneHref} className="font-semibold text-forest hover:text-gold-deep">
                           {location.phone}
@@ -204,7 +204,7 @@ export default function LocationsPage() {
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-forest/15 bg-ivory p-7 shadow-soft sm:p-10 lg:self-start">
+            <div className="rounded-[2rem] border border-forest/15 bg-ivory p-7 shadow-soft sm:p-10 lg:sticky lg:top-28 lg:self-start">
               <p className="eyebrow text-gold-deep">Branch enquiry form</p>
               <h2 className="mt-3 text-3xl text-forest">Ask about an appointment</h2>
               <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">

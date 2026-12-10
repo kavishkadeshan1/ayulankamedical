@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
 import { contactSchema } from "@/lib/contact-schema";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -320,20 +320,12 @@ export function ContactForm({
           <label htmlFor={fieldId("interest")} className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-forest">
             What are you interested in?
           </label>
-          <select
+          <InterestSelect
             id={fieldId("interest")}
-            name="interest"
             value={selectedInterest}
-            onChange={(e) => setSelectedInterest(e.target.value)}
+            onChange={setSelectedInterest}
             className={inputClass}
-          >
-            <option value="">Select an option</option>
-            {interests.map((interest) => (
-              <option key={interest} value={interest}>
-                {interest}
-              </option>
-            ))}
-          </select>
+          />
         </div>
       </div>
 
@@ -404,5 +396,98 @@ export function ContactForm({
         </p>
       </div>
     </form>
+  );
+}
+
+function InterestSelect({
+  id,
+  value,
+  onChange,
+  className,
+}: {
+  id: string;
+  value: string;
+  onChange: (value: string) => void;
+  className: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <input type="hidden" name="interest" value={value} />
+      <button
+        id={id}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+        className={cn(
+          className,
+          "flex w-full items-center justify-between text-left",
+          !value && "text-forest/45"
+        )}
+      >
+        <span className="truncate">{value || "Select an option"}</span>
+        <ChevronDown
+          className={cn(
+            "ml-2 h-4 w-4 shrink-0 text-forest/60 transition-transform",
+            open && "rotate-180"
+          )}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open && (
+        <ul
+          role="listbox"
+          aria-labelledby={id}
+          className="absolute z-30 mt-2 max-h-60 w-full overflow-auto rounded-xl border border-forest/15 bg-ivory p-1.5 shadow-soft"
+        >
+          {interests.map((interest) => {
+            const isSelected = value === interest;
+            return (
+              <li key={interest}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    onChange(interest);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    "flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[0.88rem] transition-colors",
+                    isSelected
+                      ? "bg-forest font-semibold text-ivory"
+                      : "text-forest hover:bg-forest/10"
+                  )}
+                >
+                  <span>{interest}</span>
+                  {isSelected && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }
