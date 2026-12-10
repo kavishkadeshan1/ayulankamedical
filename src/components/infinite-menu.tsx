@@ -398,6 +398,11 @@ export function InfiniteMenu({
       dy: 0,
       moved: 0,
       start: 0,
+      touch: false,
+      captured: false,
+      axis: "none" as "none" | "x" | "y",
+      originX: 0,
+      originY: 0,
     };
     const state = {
       width: 1,
@@ -885,21 +890,52 @@ export function InfiniteMenu({
 
     const onPointerDown = (event: PointerEvent) => {
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      canvas.setPointerCapture?.(event.pointerId);
       drag.active = true;
       drag.id = event.pointerId;
+      drag.touch = event.pointerType !== "mouse";
+      drag.captured = false;
+      drag.axis = "none";
+      drag.originX = event.clientX;
+      drag.originY = event.clientY;
       drag.x = event.clientX;
       drag.y = event.clientY;
       drag.dx = 0;
       drag.dy = 0;
       drag.moved = 0;
       drag.start = performance.now();
+      // Capture mouse drags immediately. Touch waits until the gesture is
+      // clearly horizontal so a vertical swipe can scroll the page.
+      if (!drag.touch) {
+        canvas.setPointerCapture?.(event.pointerId);
+        drag.captured = true;
+      }
       state.target = -1;
       wake();
     };
 
     const onPointerMove = (event: PointerEvent) => {
       if (!drag.active || event.pointerId !== drag.id) return;
+
+      if (drag.touch) {
+        const travelX = event.clientX - drag.originX;
+        const travelY = event.clientY - drag.originY;
+
+        if (drag.axis === "none") {
+          if (Math.hypot(travelX, travelY) < 8) return;
+          drag.axis =
+            Math.abs(travelX) >= Math.abs(travelY) ? "x" : "y";
+          if (drag.axis === "y") {
+            // Hand the gesture back to the browser so the page scrolls.
+            drag.active = false;
+            return;
+          }
+          canvas.setPointerCapture?.(event.pointerId);
+          drag.captured = true;
+        }
+
+        if (drag.axis !== "x") return;
+      }
+
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       drag.x = event.clientX;
@@ -913,8 +949,14 @@ export function InfiniteMenu({
     const onPointerUp = (event: PointerEvent) => {
       if (!drag.active || event.pointerId !== drag.id) return;
       drag.active = false;
-      canvas.releasePointerCapture?.(event.pointerId);
-      if (drag.moved < 6 && performance.now() - drag.start < 450) {
+      if (drag.captured) {
+        canvas.releasePointerCapture?.(event.pointerId);
+        drag.captured = false;
+      }
+      if (
+        drag.moved < 6 &&
+        performance.now() - drag.start < 450
+      ) {
         const index = pick(event.clientX, event.clientY);
         if (index >= 0 && index === state.front) activate(index);
         else if (index >= 0) goTo(index);

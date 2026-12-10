@@ -74,6 +74,7 @@ export const footerNav = [
   {
     title: "Explore",
     links: [
+      { label: "About Us", href: "/about" },
       { label: "Treatments", href: "/treatments" },
       { label: "Programmes", href: "/programmes" },
       { label: "Locations", href: "/locations" },
@@ -93,9 +94,8 @@ export const footerNav = [
     ],
   },
   {
-    title: "Hospital",
+    title: "Branches",
     links: [
-      { label: "About Ayu Lanka", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Wattala hospital", href: "/locations/wattala" },
       { label: "Sigiriya centre", href: "/locations/sigiriya" },
