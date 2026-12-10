@@ -1,4 +1,5 @@
-import { Clock, MapPin, Phone } from "lucide-react";
+import Image from "next/image";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Container } from "@/components/container";
 import { SectionHeading } from "@/components/section-heading";
@@ -6,11 +7,13 @@ import { LocationCard } from "@/components/location-card";
 import { InteractiveLocationMap } from "@/components/interactive-location-map";
 import { ChromaGrid, type ChromaItem } from "@/components/chroma-grid";
 import { ContactForm } from "@/components/contact-form";
+import { LocationMapExplorer } from "@/components/location-map-explorer";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { locations } from "@/content/locations";
 import { ButtonLink } from "@/components/button";
+import { site } from "@/content/site";
 
 export const metadata = buildMetadata({
   title: "Our Locations in Sri Lanka",
@@ -158,7 +161,7 @@ export default function LocationsPage() {
 
       <section id="locations-enquiry" className="bg-sand py-16 sm:py-24">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
             <div>
               <SectionHeading
                 eyebrow="Directions & contact"
@@ -166,11 +169,15 @@ export default function LocationsPage() {
                 intro="Select your preferred branch in the form or use the details below to contact a centre directly."
               />
 
-              <div className="mt-8 space-y-4">
+              <div className="mt-8">
+                <LocationMapExplorer locations={locations} />
+              </div>
+
+              <div className="mt-6 space-y-4">
                 {locations.map((location) => (
                   <div
                     key={location.slug}
-                    className="rounded-2xl border border-forest/10 bg-ivory p-5"
+                    className="rounded-2xl border border-forest/10 bg-ivory p-5 transition-colors hover:border-forest/30"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="font-display text-xl text-forest">{location.name}</h3>
@@ -183,11 +190,11 @@ export default function LocationsPage() {
                         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                         <span>{location.address.slice(0, 2).join(", ")}</span>
                       </p>
-                      <p className="flex items-center gap-2">
+                      <p className="flex items-center gap-2 tabular-nums">
                         <Clock className="h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                         <span>{location.hours}</span>
                       </p>
-                      <p className="flex items-center gap-2 sm:col-span-2">
+                      <p className="flex items-center gap-2 tabular-nums sm:col-span-2">
                         <Phone className="h-3.5 w-3.5 shrink-0 text-gold-deep" aria-hidden="true" />
                         <a href={location.phoneHref} className="font-semibold text-forest hover:text-gold-deep">
                           {location.phone}
@@ -202,12 +209,30 @@ export default function LocationsPage() {
                         )}
                       </p>
                     </div>
+                    <div className="mt-4 flex flex-wrap gap-2 border-t border-forest/10 pt-4">
+                      <a
+                        href={location.phoneHref}
+                        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-forest px-4 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-ivory transition-colors hover:bg-forest-deep"
+                      >
+                        <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                        Call branch
+                      </a>
+                      <a
+                        href={site.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-forest/15 bg-sand/60 px-4 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-forest transition-colors hover:border-forest/35 hover:bg-sand"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        WhatsApp
+                      </a>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-forest/15 bg-ivory p-6 shadow-soft sm:p-10 lg:self-start">
+            <div className="rounded-[2rem] border border-forest/15 bg-ivory p-7 shadow-soft sm:p-10 lg:sticky lg:top-28 lg:self-start">
               <p className="eyebrow text-gold-deep">Branch enquiry form</p>
               <h2 className="mt-3 text-3xl text-forest">Ask about an appointment</h2>
               <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
