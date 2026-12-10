@@ -47,7 +47,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
             {footerNav.map((group) => (
               <div key={group.title}>
                 <h2 className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-gold">
