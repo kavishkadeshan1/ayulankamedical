@@ -28,10 +28,10 @@ export const site = {
     instagram: "https://www.instagram.com/ayulankaayurveda",
   },
   stats: [
-    { value: "2010", label: "Caring since" },
-    { value: "5", label: "Ayurvedic doctors" },
-    { value: "3", label: "Locations" },
-    { value: "50+", label: "Team members" },
+    { value: "2010", label: "Caring since", countTo: undefined },
+    { value: "5", label: "Ayurvedic doctors", countTo: 5 },
+    { value: "3", label: "Locations", countTo: 3 },
+    { value: "50+", label: "Team members", countTo: 50 },
   ],
 } as const;
 
@@ -45,7 +45,14 @@ export const mainNav: (NavLink & { children?: NavLink[] })[] = [
   ] },
   { label: 'Image Gallery', href: '/about/gallery' },
   { label: 'Facilities', href: '/about/facilities' },
-  { label: 'Contact us', href: '/contact' },
+  { label: 'Contact us', href: '/contact', children: [
+    { label: 'Request an appointment', href: '/appointments' },
+    { label: 'Pricing & inclusions', href: '/pricing' },
+    { label: 'Your first visit', href: '/your-first-visit' },
+    { label: 'Travel guide', href: '/travel' },
+    { label: 'Ayurveda guides', href: '/guides' },
+    { label: 'Patient stories · demo', href: '/patient-stories' },
+  ] },
   { label: 'Our Locations', href: '/locations', children: [
     { label: 'Sigiriya Branch', href: '/locations/sigiriya' },
     { label: 'Wattala Branch', href: '/locations/wattala' },
@@ -55,33 +62,30 @@ export const mainNav: (NavLink & { children?: NavLink[] })[] = [
 
 export const footerNav = [
   {
-    title: "Services",
-    links: [
-      { label: "All services", href: "/services" },
-      { label: "Prime Care", href: "/services/prime-care" },
-      { label: "Elite Care", href: "/services/elite-care" },
-      { label: "Herbal Mart", href: "/services/herbal-mart" },
-      { label: "Facilities", href: "/about/facilities" },
-    ],
-  },
-  {
-    title: "Explore",
+    title: "Care",
     links: [
       { label: "Treatments", href: "/treatments" },
       { label: "Programmes", href: "/programmes" },
-      { label: "Locations", href: "/locations" },
       { label: "Doctors", href: "/doctors" },
-      { label: "Image Gallery", href: "/about/gallery" },
+      { label: "Ayurveda guides", href: "/guides" },
     ],
   },
   {
-    title: "Hospital",
+    title: "Plan your visit",
     links: [
-      { label: "About Ayu Lanka", href: "/about" },
-      { label: "Contact", href: "/contact" },
+      { label: "Request an appointment", href: "/appointments" },
+      { label: "Pricing & inclusions", href: "/pricing" },
+      { label: "Your first visit", href: "/your-first-visit" },
+      { label: "Travel to Ayu Lanka", href: "/travel" },
+    ],
+  },
+  {
+    title: "Branches",
+    links: [
       { label: "Wattala hospital", href: "/locations/wattala" },
       { label: "Sigiriya centre", href: "/locations/sigiriya" },
       { label: "Kottawa clinic", href: "/locations/kottawa" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ] as const;
