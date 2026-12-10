@@ -51,7 +51,7 @@ export const mainNav: (NavLink & { children?: NavLink[] })[] = [
     { label: 'Your first visit', href: '/your-first-visit' },
     { label: 'Travel guide', href: '/travel' },
     { label: 'Ayurveda guides', href: '/guides' },
-    { label: 'Patient stories · demo', href: '/patient-stories' },
+    { label: 'Patient stories', href: '/patient-stories' },
   ] },
   { label: 'Our Locations', href: '/locations', children: [
     { label: 'Sigiriya Branch', href: '/locations/sigiriya' },

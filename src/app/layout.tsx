@@ -94,7 +94,9 @@ export default function RootLayout({
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <Snowfall />
         <SiteHeader />
-        <main id="main">{children}</main>
+        <main id="main" className="min-h-[75dvh]">
+          {children}
+        </main>
         <SiteFooter />
         <GradualBlur
           position="bottom"

@@ -606,16 +606,26 @@
   animation: marquee-scroll-right 46s linear infinite;
 }
 
+.reviews-marquee-track {
+  animation: marquee-scroll-left 36s linear infinite;
+}
+
 @media (hover: hover) {
   .polaroid-row:hover .polaroid-marquee-left,
-  .polaroid-row:hover .polaroid-marquee-right {
+  .polaroid-row:hover .polaroid-marquee-right,
+  .reviews-marquee-wrap:hover .reviews-marquee-track {
     animation-play-state: paused;
   }
+}
+
+.reviews-marquee-wrap:focus-within .reviews-marquee-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .polaroid-marquee-left,
   .polaroid-marquee-right,
+  .reviews-marquee-track,
   .cta-bg-zoom,
   .cta-card-sheen {
     animation: none !important;

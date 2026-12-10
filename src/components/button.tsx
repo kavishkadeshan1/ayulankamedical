@@ -30,8 +30,10 @@ type ButtonLinkProps = {
   size?: Size;
   className?: string;
   showArrow?: boolean;
+  prefetch?: boolean;
   target?: string;
   rel?: string;
+  onClick?: () => void;
 };
 
 export function ButtonLink({
@@ -41,14 +43,18 @@ export function ButtonLink({
   size = "md",
   className,
   showArrow = false,
+  prefetch,
   target,
   rel,
+  onClick,
 }: ButtonLinkProps) {
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       target={target}
       rel={rel}
+      onClick={onClick}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[0.01em] transition-colors duration-300",
         variants[variant],

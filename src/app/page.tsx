@@ -9,6 +9,7 @@ import ScrollStack, { ScrollStackItem } from "@/components/scroll-stack";
 import { CtaBand } from "@/components/cta-band";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { PolaroidGallerySection } from "@/components/polaroid-gallery";
+import { ReviewsSection } from "@/components/reviews-section";
 import FadeContent from "@/components/fade-content";
 import {
   FacilityShowcase,
@@ -454,6 +455,9 @@ export default function HomePage() {
           </ScrollStack>
         </Container>
       </section>
+
+      {/* Patient Reviews & Voices */}
+      <ReviewsSection />
 
       <CtaBand />
     </>

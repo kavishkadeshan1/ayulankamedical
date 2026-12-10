@@ -11,7 +11,7 @@ export function SiteFooter() {
       <Container className="pb-20 pt-16 md:pb-10 md:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.8fr]">
           <div>
-            <Link href="/" aria-label="Ayu Lanka home">
+            <Link href="/" prefetch={false} aria-label="Ayu Lanka home">
               <Logo tone="light" />
             </Link>
             <p className="mt-6 max-w-sm text-[0.94rem] leading-relaxed text-ivory/62">
@@ -58,6 +58,7 @@ export function SiteFooter() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
+                        prefetch={false}
                         className="text-[0.92rem] text-ivory/65 transition-colors hover:text-ivory"
                       >
                         {link.label}
@@ -76,6 +77,7 @@ export function SiteFooter() {
               <h2 className="font-display text-lg text-ivory">
                 <Link
                   href={`/locations/${location.slug}`}
+                  prefetch={false}
                   className="transition-colors hover:text-gold"
                 >
                   {location.name}

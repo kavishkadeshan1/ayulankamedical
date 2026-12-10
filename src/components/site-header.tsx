@@ -17,6 +17,45 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navTimerRef = useRef<number | null>(null);
+
+  const normalizeRoute = (href: string) => {
+    const clean = href.split("#")[0].split("?")[0];
+    return clean === "/" ? "/" : clean.replace(/\/+$/, "");
+  };
+
+  const withTrailingSlash = (href: string) => {
+    if (href === "/" || href.includes("#") || href.includes("?")) return href;
+    return href.endsWith("/") ? href : `${href}/`;
+  };
+
+  const clearPendingNav = () => {
+    if (navTimerRef.current !== null) {
+      window.clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
+  };
+
+  const handleNavClick = (href: string, closeMobile = false) => {
+    setGroup(null);
+    if (closeMobile) {
+      closeMobileMenu();
+    }
+    clearPendingNav();
+
+    const target = normalizeRoute(href);
+    const current = normalizeRoute(pathname);
+    if (target === current) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const fallbackUrl = withTrailingSlash(href);
+    navTimerRef.current = window.setTimeout(() => {
+      navTimerRef.current = null;
+      window.location.assign(fallbackUrl);
+    }, 1500);
+  };
 
   const closeMobileMenu = () => {
     document.body.style.overflow = "";
@@ -25,11 +64,14 @@ export function SiteHeader() {
   };
 
   useEffect(() => {
+    clearPendingNav();
     document.body.style.overflow = "";
     setOpen(false);
     setGroup(null);
     setMobileGroup(null);
   }, [pathname]);
+
+  useEffect(() => () => clearPendingNav(), []);
 
   useEffect(() => {
     if (!open) return;
@@ -94,6 +136,8 @@ export function SiteHeader() {
         <Container className="flex h-[4.25rem] items-center justify-between gap-4">
           <Link
             href="/"
+            prefetch={false}
+            onClick={() => handleNavClick("/")}
             className="rounded-sm"
             aria-label="Ayu Lanka Ayurveda Hospital home"
           >
@@ -114,6 +158,8 @@ export function SiteHeader() {
                 <div key={item.href} className="relative flex items-center" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setGroup(null); }} onKeyDown={e => { if (e.key === 'Escape' && group === item.href) { setGroup(null); e.currentTarget.querySelector('button')?.focus(); } }}>
                 <Link
                   href={item.href}
+                  prefetch={false}
+                  onClick={() => handleNavClick(item.href)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative py-2 text-[0.82rem] font-medium tracking-[0.01em] transition-colors",
@@ -147,7 +193,8 @@ export function SiteHeader() {
                           <li key={child.href}>
                             <Link
                               href={child.href}
-                              onClick={() => setGroup(null)}
+                              prefetch={false}
+                              onClick={() => handleNavClick(child.href)}
                               className={cn(
                                 "block rounded-xl px-3.5 py-2 text-[0.84rem] font-medium transition-colors hover:bg-sand hover:text-forest",
                                 pathname === child.href
@@ -179,7 +226,12 @@ export function SiteHeader() {
               </span>
               <span className="hidden xl:inline">Call for Appointment</span>
             </a>
-            <ButtonLink href="/appointments" size="sm">
+            <ButtonLink
+              href="/appointments"
+              prefetch={false}
+              onClick={() => handleNavClick("/appointments")}
+              size="sm"
+            >
               Appointments
             </ButtonLink>
           </div>
@@ -257,7 +309,8 @@ export function SiteHeader() {
                     <div className="flex items-center justify-between gap-2">
                       <Link
                         href={item.href}
-                        onClick={closeMobileMenu}
+                        prefetch={false}
+                        onClick={() => handleNavClick(item.href, true)}
                         aria-current={pathname === item.href ? "page" : undefined}
                         className={cn(
                           "flex-1 py-3.5 font-display text-2xl transition-colors",
@@ -293,7 +346,8 @@ export function SiteHeader() {
                       ) : (
                         <Link
                           href={item.href}
-                          onClick={closeMobileMenu}
+                          prefetch={false}
+                          onClick={() => handleNavClick(item.href, true)}
                           aria-hidden="true"
                           tabIndex={-1}
                           className="flex h-11 w-11 shrink-0 items-center justify-center text-gold-deep"
@@ -316,7 +370,8 @@ export function SiteHeader() {
                             <li key={child.href}>
                               <Link
                                 href={child.href}
-                                onClick={closeMobileMenu}
+                                prefetch={false}
+                                onClick={() => handleNavClick(child.href, true)}
                                 aria-current={childActive ? "page" : undefined}
                                 className={cn(
                                   "flex min-h-10 items-center rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors",
@@ -337,8 +392,14 @@ export function SiteHeader() {
               })}
             </nav>
 
-            <div className="mt-8 space-y-3" onClick={closeMobileMenu}>
-              <ButtonLink href="/appointments" className="w-full" size="lg">
+            <div className="mt-8 space-y-3">
+              <ButtonLink
+                href="/appointments"
+                prefetch={false}
+                onClick={() => handleNavClick("/appointments", true)}
+                className="w-full"
+                size="lg"
+              >
                 Request an appointment
               </ButtonLink>
               <a
