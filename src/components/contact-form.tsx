@@ -40,10 +40,10 @@ const interests = [
 ];
 
 const branches = [
-  "Ayu Lanka Wattala",
-  "Ayu Lanka Sigiriya",
-  "Ayu Lanka Kottawa",
-  "Not sure yet",
+  { value: "Ayu Lanka Wattala", shortLabel: "Wattala" },
+  { value: "Ayu Lanka Sigiriya", shortLabel: "Sigiriya" },
+  { value: "Ayu Lanka Kottawa", shortLabel: "Kottawa" },
+  { value: "Not sure yet", shortLabel: "Not sure" },
 ];
 
 function FieldError({ state, name }: { state: ContactState; name: string }) {
@@ -58,7 +58,7 @@ function FieldError({ state, name }: { state: ContactState; name: string }) {
 }
 
 const inputClass =
-  "mt-1.5 min-h-12 w-full rounded-sm border border-forest/20 bg-ivory px-4 text-[0.95rem] text-ink placeholder:text-muted/60 focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold/30";
+  "mt-1.5 min-h-14 w-full rounded-xl border border-forest/10 bg-sand/60 px-4 text-[0.95rem] text-ink placeholder:text-muted/60 focus:border-forest/40 focus:bg-ivory focus:outline-none focus:ring-2 focus:ring-gold/30";
 
 export function ContactForm({
   defaultInterest,
@@ -76,6 +76,7 @@ export function ContactForm({
   const [state, setState] = useState<ContactState>(initialContactState);
   const [pending, setPending] = useState(false);
   const [selectedInterest, setSelectedInterest] = useState(defaultInterest ?? "");
+  const [selectedBranch, setSelectedBranch] = useState(defaultBranch ?? "");
   const formRef = useRef<HTMLFormElement>(null);
   const formId = useId();
   const fieldId = (name: string) => `${formId}-${name}`;
@@ -282,24 +283,38 @@ export function ContactForm({
 
       <div className={cn("grid gap-5", showBranchSelector && "sm:grid-cols-2")}>
         {showBranchSelector && (
-          <div>
-            <label htmlFor={fieldId("branch")} className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-forest">
+          <fieldset className="sm:col-span-2">
+            <legend className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-forest">
               Preferred branch
-            </label>
-            <select
-              id={fieldId("branch")}
-              name="branch"
-              defaultValue={defaultBranch ?? ""}
-              className={inputClass}
-            >
-              <option value="">Select a branch</option>
-              {branches.map((branch) => (
-                <option key={branch} value={branch}>
-                  {branch}
-                </option>
-              ))}
-            </select>
-          </div>
+            </legend>
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {branches.map((branch) => {
+                const isSelected = selectedBranch === branch.value;
+
+                return (
+                  <label
+                    key={branch.value}
+                    className={cn(
+                      "flex min-h-14 cursor-pointer items-center justify-center rounded-xl border px-3 text-center text-[0.76rem] font-bold transition-colors",
+                      isSelected
+                        ? "border-forest bg-forest text-ivory"
+                        : "border-forest/10 bg-sand/60 text-forest hover:border-forest/30 hover:bg-sand"
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="branch"
+                      value={branch.value}
+                      checked={isSelected}
+                      onChange={() => setSelectedBranch(branch.value)}
+                      className="sr-only"
+                    />
+                    {branch.shortLabel}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
         )}
         <div>
           <label htmlFor={fieldId("interest")} className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-forest">
