@@ -29,8 +29,8 @@ export function CtaBand({
   intro = "Arrange a consultation at Wattala, Sigiriya, or Kottawa.",
   image = "/images/sigiriya-fortress.jpg",
   imageAlt = "Sigiriya Rock Fortress rising above the forest",
-  primaryLabel = "Contact us",
-  primaryHref = "/contact",
+  primaryLabel = "Request an appointment",
+  primaryHref = "/appointments",
 }: {
   eyebrow?: string;
   title?: string;
@@ -241,7 +241,7 @@ export function CtaBand({
                         {primaryLabel}
                       </span>
                       <span className="mt-0.5 block text-[0.78rem] leading-snug text-white/85">
-                        Book a consultation or wellness stay
+                        Request a consultation or wellness stay
                       </span>
                     </div>
                   </div>

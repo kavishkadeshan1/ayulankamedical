@@ -3,6 +3,8 @@ import { Fraunces, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileCta } from "@/components/mobile-cta";
+import { ScrollToTopOnRoute } from "@/components/scroll-to-top-on-route";
+import { Snowfall } from "@/components/snowfall";
 import GradualBlur from "@/components/gradual-blur";
 import { JsonLd } from "@/components/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
@@ -77,6 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-LK"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${manrope.variable} ${fraunces.variable}`}
     >
@@ -84,10 +87,12 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-dvh bg-sand text-ink antialiased"
       >
+        <ScrollToTopOnRoute />
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <Snowfall />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

@@ -13,6 +13,7 @@ export type Location = {
   summary: string;
   description: string[];
   address: string[];
+  mapCoordinates: [longitude: number, latitude: number];
   phone: string;
   phoneHref: string;
   secondaryPhone?: string;
@@ -38,20 +39,21 @@ export const locations: Location[] = [
     name: "Ayu Lanka Sigiriya",
     shortName: "Sigiriya",
     type: "Wellness centre",
-    tagline: "Healing in the heart of Sri Lanka's Cultural Triangle.",
+    tagline: "Ayurvedic healing in the heart of Sri Lanka's Cultural Triangle.",
     summary:
-      "A doctor-led wellness centre near Sigiriya Rock Fortress offering classical Ayurvedic consultations, day therapies, and multi-day rejuvenation programmes.",
+      "Minutes from Sigiriya Rock Fortress: doctor-led consultations, Sarvanga Santhi one-day retreats, Pure Relaxation Therapy, and personalised 3–21 day programmes.",
     description: [
-      "Ayu Lanka Sigiriya extends the clinical experience of our Wattala hospital into the serene landscape of Sri Lanka's Cultural Triangle, minutes from Sigiriya Rock Fortress and the Dambulla cave temples.",
-      "Every wellness journey begins with a personal consultation conducted by our experienced Ayurvedic physicians. Your body constitution (Prakriti), current imbalances (Vikriti), lifestyle, and health goals are carefully assessed to prepare a tailored treatment plan using in-house herbal oils and organic formulations.",
-      "Whether you are combining cultural travel with a Sarvanga Santhi one-day retreat, seeking relief from chronic pain or travel fatigue, or undertaking a 7, 14, or 21-day programme, our calm treatment rooms and trained therapists provide attentive, unhurried care.",
+      "Ayu Lanka Sigiriya brings the clinical experience of our flagship hospital into the calm landscape of Sri Lanka's Cultural Triangle, minutes from Sigiriya Rock Fortress and the Dambulla Cave Temple.",
+      "Every visit begins with a personal consultation with our resident Ayurvedic physicians. Your constitution (Prakriti), current imbalances (Vikriti), daily routine (Dinacharya), seasonal needs (Ritucharya), and lifestyle goals guide a bespoke care plan using in-house organic oils and traditional herbal formulations.",
+      "Whether you are returning from cultural exploration for Pure Relaxation Therapy or Padalankara foot care, spending a full day on the Sarvanga Santhi retreat, or embarking on a 3, 7, 14, or 21-day programme, our treatments combine Prime Care, Elite Care, and Herbal Mart authenticity.",
     ],
     address: ["No 194, Airport Road", "Kimbissa, Sigiriya", "Sri Lanka"],
+    mapCoordinates: [80.7603, 7.9518],
     phone: "066 400 4003",
     phoneHref: "tel:+94664004003",
     secondaryPhone: "076 925 9251",
     secondaryPhoneHref: "tel:+94769259251",
-    email: "info@ayulankamedical.com",
+    email: "info@ayulanka.lk",
     hours: "9.00 AM – 10.00 PM daily",
     image: "/images/sigiriya-fortress.jpg",
     imageAlt: "Sigiriya Rock Fortress rising above the forest near Ayu Lanka Sigiriya",
@@ -82,9 +84,19 @@ export const locations: Location[] = [
         caption: "Garden wellness sanctuary",
       },
       {
+        src: "/images/branches/sigiriya/sigiriya-6.jpg",
+        alt: "Herbal wellness preparation and serene garden suite at Sigiriya",
+        caption: "Herbal wellness suite",
+      },
+      {
         src: "/images/branches/sigiriya/sigiriya-7.jpg",
         alt: "Private treatment suite with brass Shirodhara vessel in Sigiriya",
-        caption: "Private treatment suite",
+        caption: "Private Shirodhara suite",
+      },
+      {
+        src: "/images/sigiriya-treatment-room.jpg",
+        alt: "Quiet wooden Ayurvedic treatment room at Ayu Lanka Sigiriya",
+        caption: "Timber treatment room",
       },
     ],
     mapUrl:
@@ -92,22 +104,22 @@ export const locations: Location[] = [
     embedMapUrl:
       "https://maps.google.com/maps?q=Ayu%20Lanka%20Sigiriya%20Airport%20Road%20Kimbissa&t=m&z=14&output=embed",
     highlights: [
-      "Minutes from Sigiriya Rock Fortress and Dambulla",
-      "Qualified Ayurvedic doctor consultation before treatment",
-      "In-house organic herbal oils and traditional formulations",
-      "Day therapies, 3-hour signature packages, and 7–21 day programmes",
-      "Partner boutique hotel arrangements available on request",
+      "Minutes from Sigiriya Rock Fortress and Dambulla Cave Temple",
+      "Resident Ayurvedic doctor consultation before treatment",
+      "In-house organic sesame oils, turmeric packs & traditional formulations",
+      "Sarvanga Santhi one-day retreat & 3-hour signature packages",
+      "Prime Care, Elite Care & on-site Herbal Mart remedies",
       "Open daily from 9.00 AM to 10.00 PM for travellers and residents",
     ],
     services: [
-      "Ayurvedic doctor consultation",
       "Sarvanga Santhi one-day retreat",
       "Pure Relaxation Therapy",
+      "Sheershananda head therapy",
       "Padalankara foot therapy",
-      "Sheershananda head and scalp therapy",
       "Wakthra Lalani herbal facial",
-      "Shirodhara and Abhyanga",
-      "7, 14 and 21-day extended programmes",
+      "Chiththa Sanraksha",
+      "Charma Deepani",
+      "Kumara Kumari Sobha & Krushakarani",
     ],
     travel: [
       {
@@ -154,6 +166,7 @@ export const locations: Location[] = [
       "Enderamulla, Wattala 11300",
       "Sri Lanka",
     ],
+    mapCoordinates: [79.8927, 6.9899],
     phone: "+94 112 985 885",
     phoneHref: "tel:+94112985885",
     secondaryPhone: "+94 115 995 885",
@@ -258,6 +271,7 @@ export const locations: Location[] = [
       "Rukmale, Pannipitiya",
       "Sri Lanka",
     ],
+    mapCoordinates: [79.956, 6.8455],
     phone: "+94 112 084 095",
     phoneHref: "tel:+94112084095",
     email: "info@ayulankamedical.com",
