@@ -62,26 +62,12 @@ export const mainNav: (NavLink & { children?: NavLink[] })[] = [
 
 export const footerNav = [
   {
-    title: "Services",
+    title: "Care",
     links: [
-      { label: "All services", href: "/services" },
-      { label: "Prime Care", href: "/services/prime-care" },
-      { label: "Elite Care", href: "/services/elite-care" },
-      { label: "Herbal Mart", href: "/services/herbal-mart" },
-      { label: "Facilities", href: "/about/facilities" },
-    ],
-  },
-  {
-    title: "Explore",
-    links: [
-      { label: "About Us", href: "/about" },
       { label: "Treatments", href: "/treatments" },
       { label: "Programmes", href: "/programmes" },
-      { label: "Locations", href: "/locations" },
       { label: "Doctors", href: "/doctors" },
-      { label: "Image Gallery", href: "/about/gallery" },
       { label: "Ayurveda guides", href: "/guides" },
-      { label: "Patient stories · demo", href: "/patient-stories" },
     ],
   },
   {
@@ -96,10 +82,10 @@ export const footerNav = [
   {
     title: "Branches",
     links: [
-      { label: "Contact", href: "/contact" },
       { label: "Wattala hospital", href: "/locations/wattala" },
       { label: "Sigiriya centre", href: "/locations/sigiriya" },
       { label: "Kottawa clinic", href: "/locations/kottawa" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ] as const;
