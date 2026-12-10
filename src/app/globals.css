@@ -35,6 +35,7 @@
     scroll-behavior: smooth;
     scroll-padding-block: 5rem;
     overflow-wrap: break-word;
+    overflow-anchor: none;
     -webkit-text-size-adjust: 100%;
   }
 

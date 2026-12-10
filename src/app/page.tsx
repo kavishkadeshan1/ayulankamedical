@@ -10,7 +10,10 @@ import { CtaBand } from "@/components/cta-band";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { PolaroidGallerySection } from "@/components/polaroid-gallery";
 import FadeContent from "@/components/fade-content";
-import { CardSpread, type CardSpreadImage } from "@/components/card-spread";
+import {
+  FacilityShowcase,
+  type FacilityShowcaseItem,
+} from "@/components/facility-showcase";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
 import { locations } from "@/content/locations";
@@ -30,55 +33,62 @@ const homeServiceTaglines: Record<string, string> = {
   "herbal-mart": "Pure Ayurvedic medicinal ingredients, supplements, and Ayurveda food items.",
 };
 
-const facilityDeckCards: CardSpreadImage[] = [
+const facilityShowcaseItems: FacilityShowcaseItem[] = [
   {
-    id: "consultation",
-    src: "/images/clinic-consultation.jpg",
-    alt: "Ayurvedic doctor consultation at Ayu Lanka",
-    label: "Doctor Consultation",
-    tag: "Prime Care",
-  },
-  {
-    id: "sigiriya-suite",
-    src: "/images/sigiriya-treatment-room.jpg",
-    alt: "Ayurvedic treatment room at Ayu Lanka Sigiriya",
-    label: "Private Therapy Suite",
-    tag: "Sigiriya",
-  },
-  {
-    id: "foot-care",
-    src: "/images/foot-therapy.jpg",
-    alt: "Traditional Padalankara foot therapy at Ayu Lanka",
-    label: "Padalankara Foot Care",
-    tag: "Elite Care",
-  },
-  {
-    id: "shirodhara",
-    src: "/images/clinic-reception.jpg",
-    alt: "Classical Shirodhara warm herbal oil therapy",
-    label: "Classical Shirodhara",
-    tag: "Elite Care",
-  },
-  {
-    id: "pharmacy",
-    src: "/images/herbal-pharmacy.jpg",
-    alt: "In-house herbal pharmacy at Ayu Lanka",
-    label: "Herbal Pharmacy",
-    tag: "Herbal Mart",
-  },
-  {
-    id: "diagnostics",
-    src: "/images/clinic-detail.jpg",
-    alt: "Modern clinical diagnostics at Ayu Lanka Wattala",
-    label: "Clinical Diagnostics",
-    tag: "Wattala",
-  },
-  {
-    id: "hospital",
-    src: "/images/hospital-exterior.jpg",
-    alt: "Ayu Lanka Ayurveda Hospital exterior in Wattala",
-    label: "Wattala Hospital",
+    image: "/images/hospital-exterior.jpg",
+    title: "Wattala Hospital",
+    description:
+      "Our founding hospital in Wattala — doctor consultations, therapy rooms and the in-house pharmacy under one roof.",
     tag: "Since 2010",
+    link: "/locations/wattala",
+  },
+  {
+    image: "/images/clinic-reception.jpg",
+    title: "Classical Shirodhara",
+    description:
+      "A continuous stream of warm medicated oil, poured slowly to quiet the nervous system and deepen rest.",
+    tag: "Elite Care",
+    link: "/services/elite-care",
+  },
+  {
+    image: "/images/clinic-consultation.jpg",
+    title: "Doctor Consultation",
+    description:
+      "Pulse reading and a physician-led assessment that shapes a treatment plan around your constitution.",
+    tag: "Prime Care",
+    link: "/services/prime-care",
+  },
+  {
+    image: "/images/sigiriya-treatment-room.jpg",
+    title: "Private Therapy Suite",
+    description:
+      "A quiet timber treatment room at Sigiriya, framed by garden light and the rock fortress beyond.",
+    tag: "Sigiriya",
+    link: "/locations/sigiriya",
+  },
+  {
+    image: "/images/foot-therapy.jpg",
+    title: "Padalankara Foot Care",
+    description:
+      "Traditional Ayurvedic foot care that eases travel-tired legs and restores a grounded sense of calm.",
+    tag: "Elite Care",
+    link: "/services/elite-care",
+  },
+  {
+    image: "/images/herbal-pharmacy.jpg",
+    title: "Herbal Pharmacy",
+    description:
+      "In-house oils, single-herb medicines and classical formulations dispensed by our own herbal team.",
+    tag: "Herbal Mart",
+    link: "/services/herbal-mart",
+  },
+  {
+    image: "/images/clinic-detail.jpg",
+    title: "Clinical Diagnostics",
+    description:
+      "Modern clinical checks alongside traditional examination, so every care plan starts from a clear picture.",
+    tag: "Wattala",
+    link: "/about/facilities",
   },
 ];
 
@@ -212,80 +222,62 @@ export default function HomePage() {
       </section>
 
       {/* About Our Hospitality */}
-      <section className="overflow-x-clip bg-ivory py-16 sm:py-24">
+      <section className="relative overflow-x-clip bg-ivory py-16 sm:py-24">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-            <FadeContent
-              effect="focus"
-              duration={0.95}
-              ease="power2.out"
-              threshold={0.15}
-              once={false}
-            >
-              <div>
-                <SectionHeading
-                  eyebrow="About Ayu Lanka"
-                  title={
-                    <>
-                      Traditional healing,
-                      <br />
-                      <span className="italic text-gold-deep">modern facilities.</span>
-                    </>
-                  }
-                  intro="Founded in 2010 with two nursing staff, Ayu Lanka now brings together five Ayurvedic doctors and over fifty staff across three Sri Lankan centres."
-                />
-
-                <dl className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {site.stats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="rounded-2xl border border-forest/10 bg-sand/70 px-3.5 py-3"
-                    >
-                      <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.11em] text-muted">
-                        {stat.label}
-                      </dt>
-                      <dd className="mt-1 font-display text-2xl text-forest">
-                        {stat.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <ButtonLink href="/about" variant="forest">
-                    Our story
-                  </ButtonLink>
-                  <ButtonLink href="/about/facilities" variant="secondary">
-                    Facilities
-                  </ButtonLink>
-                  <ButtonLink href="/treatments" variant="secondary" showArrow>
-                    Treatments
-                  </ButtonLink>
-                </div>
-              </div>
-            </FadeContent>
-
-            <div className="relative flex items-center justify-center rounded-[1.5rem] border border-forest/10 bg-sand/60 px-3 py-6 sm:px-6 sm:py-8 lg:pl-6">
-              <CardSpread
-                images={facilityDeckCards}
-                cardWidth={228}
-                cardHeight={316}
-                cardRadius={18}
-                radius={320}
-                arc={46}
-                cardColor="#fcfaf6"
-                cardPadding={7}
-                borderColor="rgba(20, 55, 47, 0.16)"
-                lift={34}
-                push={5.5}
-                pushReach={3}
-                activeScale={1.26}
-                inactiveScale={0.88}
-                restOpacity={0.84}
-                fit
+          <FadeContent
+            effect="focus"
+            duration={0.95}
+            ease="power2.out"
+            threshold={0.15}
+            once={false}
+          >
+            <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end lg:gap-14">
+              <SectionHeading
+                eyebrow="About Ayu Lanka"
+                title={
+                  <>
+                    Traditional healing,
+                    <br />
+                    <span className="italic text-gold-deep">modern facilities.</span>
+                  </>
+                }
+                intro="Founded in 2010 with two nursing staff, Ayu Lanka now brings together five Ayurvedic doctors and over fifty staff across three Sri Lankan centres."
               />
+
+              <div className="flex shrink-0 flex-wrap gap-3 lg:pb-1.5">
+                <ButtonLink href="/about" variant="forest">
+                  Our story
+                </ButtonLink>
+                <ButtonLink href="/about/facilities" variant="secondary">
+                  Facilities
+                </ButtonLink>
+                <ButtonLink href="/treatments" variant="secondary" showArrow>
+                  Treatments
+                </ButtonLink>
+              </div>
             </div>
-          </div>
+          </FadeContent>
+
+          <dl className="mt-9 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-4 sm:gap-4">
+            {site.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex items-baseline justify-between gap-3 rounded-2xl border border-forest/10 bg-sand/70 px-4 py-3.5 sm:block"
+              >
+                <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-muted">
+                  {stat.label}
+                </dt>
+                <dd className="font-display text-2xl leading-none text-forest sm:mt-1.5">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <FacilityShowcase
+            items={facilityShowcaseItems}
+            className="mt-8 sm:mt-10"
+          />
         </Container>
       </section>
 

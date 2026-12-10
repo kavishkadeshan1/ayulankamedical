@@ -19,6 +19,7 @@ import { ContactForm } from "@/components/contact-form";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { CtaBand } from "@/components/cta-band";
 import { JsonLd } from "@/components/json-ld";
+import { SigiriyaBranchView } from "@/components/sigiriya-branch-view";
 import {
   buildMetadata,
   locationSchema,
@@ -64,13 +65,20 @@ export default async function LocationPage({ params }: Params) {
       <JsonLd
         data={[
           locationSchema(location),
-          faqSchema(generalFaqs.slice(0, 4)),
+          ...(location.slug === "sigiriya"
+            ? []
+            : [faqSchema(generalFaqs.slice(0, 4))]),
           breadcrumbSchema([
             { name: "Locations", href: "/locations" },
             { name: location.name, href: `/locations/${location.slug}` },
           ]),
         ]}
       />
+
+      {location.slug === "sigiriya" ? (
+        <SigiriyaBranchView location={location} programmes={locationProgrammes} />
+      ) : (
+        <>
 
       <PageHero
         eyebrow={`${location.type} · ${location.shortName}`}
@@ -405,6 +413,8 @@ export default async function LocationPage({ params }: Params) {
         image={location.image}
         imageAlt={location.imageAlt}
       />
+        </>
+      )}
     </>
   );
 }

@@ -18,7 +18,14 @@ export function SiteHeader() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  const closeMobileMenu = () => {
+    document.body.style.overflow = "";
+    setOpen(false);
+    setMobileGroup(null);
+  };
+
   useEffect(() => {
+    document.body.style.overflow = "";
     setOpen(false);
     setGroup(null);
     setMobileGroup(null);
@@ -209,7 +216,7 @@ export function SiteHeader() {
           <button
             type="button"
             aria-label="Close menu"
-            onClick={() => setOpen(false)}
+            onClick={closeMobileMenu}
             className="absolute inset-0 h-full w-full bg-forest-deep/55 backdrop-blur-[2px]"
           />
           <div
@@ -224,7 +231,7 @@ export function SiteHeader() {
               <button
                 ref={closeButtonRef}
                 type="button"
-                onClick={() => setOpen(false)}
+                onClick={closeMobileMenu}
                 aria-label="Close menu"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-forest/15 text-forest"
               >
@@ -250,7 +257,7 @@ export function SiteHeader() {
                     <div className="flex items-center justify-between gap-2">
                       <Link
                         href={item.href}
-                        onClick={() => setOpen(false)}
+                        onClick={closeMobileMenu}
                         aria-current={pathname === item.href ? "page" : undefined}
                         className={cn(
                           "flex-1 py-3.5 font-display text-2xl transition-colors",
@@ -286,7 +293,7 @@ export function SiteHeader() {
                       ) : (
                         <Link
                           href={item.href}
-                          onClick={() => setOpen(false)}
+                          onClick={closeMobileMenu}
                           aria-hidden="true"
                           tabIndex={-1}
                           className="flex h-11 w-11 shrink-0 items-center justify-center text-gold-deep"
@@ -309,7 +316,7 @@ export function SiteHeader() {
                             <li key={child.href}>
                               <Link
                                 href={child.href}
-                                onClick={() => setOpen(false)}
+                                onClick={closeMobileMenu}
                                 aria-current={childActive ? "page" : undefined}
                                 className={cn(
                                   "flex min-h-10 items-center rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors",
@@ -330,7 +337,7 @@ export function SiteHeader() {
               })}
             </nav>
 
-            <div className="mt-8 space-y-3">
+            <div className="mt-8 space-y-3" onClick={closeMobileMenu}>
               <ButtonLink href="/appointments" className="w-full" size="lg">
                 Request an appointment
               </ButtonLink>
